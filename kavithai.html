@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>என் மெக்ஸுக்காக — ஓர் அழியாத உயிர்க்கவிதை</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230a1029'/%3E%3Cpath d='M32 10L37.5 26.5L54 32L37.5 37.5L32 54L26.5 37.5L10 32L26.5 26.5L32 10Z' fill='%23ecd08e'/%3E%3C/svg%3E"
+  />
+  <meta name="description" content="என் மெக்ஸுக்காக — ஓர் அழியாத உயிர்க்கவிதை. என் இதயத்தின் ஆழத்திலிருந்து உனக்காக..." />
+
+  <!-- Fonts: Authentic Tamil Serif & Sans + Complementary Luxury Editorial Serif -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Sans+Tamil:wght@400;500&family=Noto+Serif+Tamil:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/kavithai.css" />
+</head>
+<body class="page-entering">
+  <!-- Thin Top Reading Progress Hairline -->
+  <div class="reading-progress-track" aria-hidden="true">
+    <div id="reading-progress-bar" class="reading-progress-bar"></div>
+  </div>
+
+  <!-- Ambient Celestial Stars, Golden Particles & Floating Rose Petals Canvas -->
+  <canvas id="kavithai-canvas" class="ambient-canvas" aria-hidden="true"></canvas>
+
+  <!-- Soft Atmospheric Midnight-Lavender Nebula Glows -->
+  <div class="atmosphere-glow glow-top" aria-hidden="true"></div>
+  <div class="atmosphere-glow glow-mid" aria-hidden="true"></div>
+  <div class="atmosphere-glow glow-bottom" aria-hidden="true"></div>
+
+  <!-- Smooth Page Transition Curtain -->
+  <div id="page-curtain" class="page-curtain" aria-hidden="true"></div>
+
+  <!-- Top Navigation -->
+  <header class="top-nav">
+    <a href="index.html" class="back-btn" id="back-home-btn" aria-label="Back to Home">
+      <span class="back-arrow" aria-hidden="true">←</span>
+      <span class="back-label">BACK TO HOME</span>
+    </a>
+
+    <button
+      id="sound-toggle"
+      class="sound-toggle"
+      type="button"
+      aria-pressed="false"
+      aria-label="Play background music"
+    >
+      <span class="sound-note" aria-hidden="true">♫</span>
+      <span class="sound-bars" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </span>
+      <span class="sound-label">SOUND OFF</span>
+    </button>
+  </header>
+
+  <!-- Continuous Literary Dedication Experience -->
+  <main class="poetry-shell">
+    <!-- Hero Dedication Header -->
+    <section class="poetry-hero" aria-label="Kavithai Dedication Title">
+      <p class="hero-eyebrow">FOR MEGS &middot; A HEARTFELT DEDICATION</p>
+      <h1 class="hero-title">
+        <span class="hero-title-top">என் மெக்ஸுக்காக</span>
+        <span class="hero-title-main">ஓர் அழியாத உயிர்க்கவிதை</span>
+      </h1>
+      <p class="hero-subtitle">என் இதயத்தின் ஆழத்திலிருந்து உனக்காக...</p>
+
+      <div class="ornament-divider" aria-hidden="true">
+        <span class="ornament-line"></span>
+        <svg class="ornament-star" viewBox="0 0 24 24" width="18" height="18" fill="none">
+          <path
+            d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z"
+            fill="currentColor"
+          />
+        </svg>
+        <span class="ornament-line"></span>
+      </div>
+    </section>
+
+    <!-- Complete Original Tamil Kavithai (Rendered from KAVITHAI_POEMS in js/kavithai.js) -->
+    <section
+      class="dedication-section"
+      id="poems-container"
+      aria-label="என் மெக்ஸுக்காக — ஓர் அழியாத உயிர்க்கவிதை"
+    ></section>
+
+    <!-- Closing Footer & Return CTA -->
+    <footer class="poetry-footer">
+      <div class="ornament-divider" aria-hidden="true">
+        <span class="ornament-line"></span>
+        <span class="footer-heart">♡</span>
+        <span class="ornament-line"></span>
+      </div>
+      <p class="footer-note">Advance Happy Birthday, Megs &mdash; December 29</p>
+      <a href="index.html" class="footer-back-btn" id="footer-back-btn">
+        <span aria-hidden="true">←</span>
+        <span>BACK TO HOME</span>
+      </a>
+    </footer>
+  </main>
+
+  <!-- Subtle Right-Side Chapter / Stanza Navigation Dots -->
+  <nav class="poem-dots" id="poem-dots" aria-label="Jump to poem section"></nav>
+
+  <!-- GSAP & ScrollTrigger for Gentle Stanza Reveals -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="js/music-controller.js" defer></script>
+  <script src="js/kavithai.js" defer></script>
+</body>
+</html>

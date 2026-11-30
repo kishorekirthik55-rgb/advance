@@ -1,0 +1,827 @@
+/* ==========================================================================
+   MEGS ADVANCE BIRTHDAY EXPERIENCE — CELESTIAL 3D HOMEPAGE STYLESHEET
+   Palette: Deep Midnight Blue, Soft Lavender, Champagne Gold, Pearl White, Rose
+   ========================================================================== */
+
+:root {
+  --midnight-deep: #050816;
+  --midnight-core: #0a1029;
+  --midnight-indigo: #131c45;
+  --lavender-soft: #b89cf7;
+  --lavender-glow: rgba(184, 156, 247, 0.24);
+  --champagne-light: #fff3d1;
+  --champagne: #ecd08e;
+  --champagne-rich: #cfa458;
+  --pearl: #faf7f0;
+  --rose-highlight: #f2b5c8;
+  --glass-bg: rgba(11, 16, 39, 0.52);
+  --glass-border: rgba(236, 208, 142, 0.32);
+  --font-display: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-ui: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  background-color: var(--midnight-deep);
+  color: var(--pearl);
+  font-family: var(--font-ui);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  position: relative;
+  min-height: 100dvh;
+  background:
+    radial-gradient(ellipse 90% 62% at 50% 42%, rgba(44, 54, 122, 0.45) 0%, transparent 66%),
+    radial-gradient(ellipse 68% 55% at 18% 22%, rgba(126, 94, 210, 0.24) 0%, transparent 65%),
+    radial-gradient(ellipse 62% 52% at 84% 30%, rgba(214, 134, 174, 0.16) 0%, transparent 64%),
+    radial-gradient(ellipse 75% 45% at 50% 96%, rgba(210, 168, 96, 0.14) 0%, transparent 65%),
+    linear-gradient(180deg, #050816 0%, #090f28 45%, #0e1435 78%, #070a1c 100%);
+}
+
+/* Smooth Page Transition Curtain */
+.page-curtain {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at center, #13193e 0%, #050816 100%);
+  z-index: 999;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body.page-entering .page-curtain,
+body.page-leaving .page-curtain {
+  opacity: 1;
+}
+
+/* Three.js 3D Celestial Background Canvas */
+.celestial-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Atmospheric Soft Celestial Nebula Clouds */
+.nebula-layer {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(95px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.nebula-indigo {
+  width: 68vw;
+  height: 50vh;
+  top: -14vh;
+  left: 16vw;
+  background: radial-gradient(circle, rgba(64, 82, 180, 0.26) 0%, transparent 72%);
+  animation: cloudDrift 22s ease-in-out infinite alternate;
+}
+
+.nebula-lavender {
+  width: 48vw;
+  height: 46vh;
+  top: 22vh;
+  left: -12vw;
+  background: radial-gradient(circle, rgba(168, 134, 245, 0.2) 0%, transparent 70%);
+  animation: cloudDrift 26s ease-in-out infinite alternate-reverse;
+}
+
+.nebula-rose {
+  width: 46vw;
+  height: 46vh;
+  top: 18vh;
+  right: -12vw;
+  background: radial-gradient(circle, rgba(242, 181, 200, 0.16) 0%, transparent 70%);
+  animation: cloudDrift 24s ease-in-out infinite alternate;
+}
+
+.nebula-gold-horizon {
+  width: 70vw;
+  height: 34vh;
+  bottom: -14vh;
+  left: 15vw;
+  background: radial-gradient(circle, rgba(236, 208, 142, 0.16) 0%, transparent 72%);
+}
+
+@keyframes cloudDrift {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(26px, -18px, 0) scale(1.07); }
+}
+
+/* Top-Right Unobtrusive Ambient Sound Toggle */
+.utility-bar {
+  position: fixed;
+  top: clamp(14px, 2.4vh, 26px);
+  right: clamp(14px, 3vw, 34px);
+  z-index: 40;
+}
+
+.sound-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: rgba(9, 13, 32, 0.56);
+  border: 1px solid rgba(236, 208, 142, 0.3);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: var(--champagne-light);
+  font-family: var(--font-ui);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 245, 214, 0.14);
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.sound-toggle:hover {
+  transform: translateY(-1px);
+  border-color: rgba(244, 217, 155, 0.72);
+  box-shadow: 0 10px 30px rgba(236, 208, 142, 0.18);
+}
+
+.sound-note {
+  font-size: 0.85rem;
+  line-height: 1;
+  color: var(--champagne);
+  transition: transform 0.3s ease, text-shadow 0.3s ease;
+}
+
+.sound-toggle.is-playing {
+  border-color: rgba(244, 217, 155, 0.62);
+  box-shadow:
+    0 8px 28px rgba(0, 0, 0, 0.36),
+    0 0 20px rgba(236, 208, 142, 0.18),
+    inset 0 1px 0 rgba(255, 248, 224, 0.24);
+}
+
+.sound-toggle.is-playing .sound-note {
+  text-shadow: 0 0 10px rgba(244, 217, 155, 0.75);
+}
+
+.sound-toggle.is-awaiting-gesture {
+  border-color: rgba(244, 217, 155, 0.56);
+  animation: musicInvitePulse 2.8s ease-in-out infinite;
+}
+
+.sound-toggle.state-switched {
+  animation: soundStatePop 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes musicInvitePulse {
+  0%, 100% {
+    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.34), 0 0 10px rgba(236, 208, 142, 0.14);
+  }
+  50% {
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.36), 0 0 22px rgba(236, 208, 142, 0.38);
+  }
+}
+
+@keyframes soundStatePop {
+  0% { transform: scale(0.95); }
+  55% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+.sound-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2.5px;
+  height: 11px;
+}
+
+.sound-bars span {
+  width: 2px;
+  height: 4px;
+  background: var(--champagne);
+  border-radius: 2px;
+}
+
+.sound-toggle.is-playing .sound-bars span:nth-child(1) {
+  animation: soundBar 0.9s ease-in-out infinite;
+}
+.sound-toggle.is-playing .sound-bars span:nth-child(2) {
+  animation: soundBar 0.7s ease-in-out 0.16s infinite;
+}
+.sound-toggle.is-playing .sound-bars span:nth-child(3) {
+  animation: soundBar 1.05s ease-in-out 0.32s infinite;
+}
+
+@keyframes soundBar {
+  0%, 100% { height: 4px; }
+  50% { height: 11px; }
+}
+
+/* ==========================================================================
+   MAIN VIEWPORT COMPOSITION
+   ========================================================================== */
+
+.experience-viewport {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(18px, 2.8vh, 34px) clamp(16px, 3vw, 40px) clamp(18px, 2.8vh, 30px);
+  gap: clamp(4px, 1.2vh, 14px);
+}
+
+/* ==========================================================================
+   1. MAIN TITLE — ADVANCE HAPPY BIRTHDAY / MEGS
+   ========================================================================== */
+
+.hero-title-block {
+  text-align: center;
+  position: relative;
+  z-index: 20;
+  padding-top: clamp(2px, 0.8vh, 10px);
+  user-select: none;
+}
+
+.title-prefix {
+  font-family: var(--font-display);
+  font-size: clamp(0.76rem, 1.45vw, 1.08rem);
+  font-weight: 500;
+  letter-spacing: clamp(0.24em, 0.45vw, 0.42em);
+  text-indent: clamp(0.24em, 0.45vw, 0.42em);
+  background: linear-gradient(90deg, #cfa458 0%, #fff4d6 48%, #d7ae64 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 14px rgba(236, 208, 142, 0.36));
+  margin-bottom: clamp(4px, 0.6vh, 8px);
+}
+
+.title-name {
+  position: relative;
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: clamp(2.55rem, 5.4vw, 4.45rem);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: clamp(0.18em, 0.32vw, 0.28em);
+  text-indent: clamp(0.18em, 0.32vw, 0.28em);
+  overflow: hidden;
+}
+
+.title-name-text {
+  display: inline-block;
+  background: linear-gradient(
+    112deg,
+    #b98e46 0%,
+    #f2d692 22%,
+    #fff8e5 44%,
+    #e5be70 60%,
+    #fff4d2 78%,
+    #c09348 100%
+  );
+  background-size: 240% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter:
+    drop-shadow(0 0 22px rgba(236, 208, 142, 0.42))
+    drop-shadow(0 4px 16px rgba(0, 0, 0, 0.45));
+  animation: champagneShimmer 7.5s ease-in-out infinite;
+}
+
+/* Subtle animated light sparkle passing across the title text */
+.title-sparkle-sweep {
+  position: absolute;
+  top: -20%;
+  left: -35%;
+  width: 28%;
+  height: 140%;
+  background: linear-gradient(
+    105deg,
+    transparent 0%,
+    rgba(255, 250, 232, 0.1) 35%,
+    rgba(255, 255, 255, 0.72) 50%,
+    rgba(255, 250, 232, 0.1) 65%,
+    transparent 100%
+  );
+  transform: skewX(-22deg);
+  mix-blend-mode: screen;
+  filter: blur(2px);
+  pointer-events: none;
+  animation: sparkleSweep 5.8s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+}
+
+@keyframes champagneShimmer {
+  0%, 100% { background-position: 0% center; }
+  50% { background-position: 100% center; }
+}
+
+@keyframes sparkleSweep {
+  0%, 62% { left: -40%; opacity: 0; }
+  68% { opacity: 0.95; }
+  88% { left: 135%; opacity: 0.85; }
+  92%, 100% { left: 140%; opacity: 0; }
+}
+
+/* ==========================================================================
+   2. CENTER CHARACTER STAGE — MEGS + FLOATING KAVITHAI BUTTON
+   ========================================================================== */
+
+.character-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 auto;
+  width: 100%;
+  max-width: 1120px;
+  min-height: 0;
+  margin-top: -6px;
+}
+
+/* Soft Luminous Rim Halo Behind Megs */
+.character-halo {
+  position: absolute;
+  width: clamp(290px, 44vh, 470px);
+  height: clamp(290px, 44vh, 470px);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(244, 217, 155, 0.26) 0%,
+    rgba(184, 156, 247, 0.22) 38%,
+    rgba(242, 181, 200, 0.12) 60%,
+    transparent 74%
+  );
+  filter: blur(36px);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Gentle Celestial Ground Mist Blending Bottom Silhouette */
+.character-mist {
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: clamp(320px, 46vw, 560px);
+  height: 92px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(184, 156, 247, 0.26) 0%,
+    rgba(236, 208, 142, 0.16) 40%,
+    transparent 75%
+  );
+  filter: blur(28px);
+  pointer-events: none;
+  z-index: 4;
+}
+
+.character-float {
+  position: relative;
+  z-index: 3;
+  will-change: transform;
+  transform-origin: center bottom;
+}
+
+/* Exact 896:1054 Locked Container for Character Image + Eye-Tracking Canvas */
+.character-rig {
+  position: relative;
+  height: min(clamp(330px, 51dvh, 520px), calc(82vw * 1054 / 896));
+  width: auto;
+  aspect-ratio: 896 / 1054;
+  /* Softly dissolve only the very bottom torso edge into the celestial mist */
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 86%, rgba(0, 0, 0, 0.55) 94%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 86%, rgba(0, 0, 0, 0.55) 94%, transparent 100%);
+  filter:
+    drop-shadow(0 0 28px rgba(236, 208, 142, 0.2))
+    drop-shadow(0 14px 36px rgba(4, 7, 22, 0.65));
+}
+
+.character-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
+.eye-tracking-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* ==========================================================================
+   LEFT-SIDE FLOATING KAVITHAI BUTTON
+   ========================================================================== */
+
+.kavithai-btn {
+  position: absolute;
+  /* Positioned cleanly to the LEFT of Megs without overlapping hands or hair */
+  left: calc(50% - clamp(235px, 26vw, 370px));
+  top: 46%;
+  transform: translateY(-50%);
+  z-index: 25;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 24px;
+  border-radius: 999px;
+  background: rgba(10, 14, 34, 0.58);
+  border: 1px solid rgba(236, 208, 142, 0.52);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  color: var(--champagne-light);
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  box-shadow:
+    0 10px 32px rgba(0, 0, 0, 0.42),
+    0 0 24px rgba(236, 208, 142, 0.16),
+    inset 0 1px 0 rgba(255, 245, 214, 0.22);
+  overflow: visible;
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.36s ease,
+    box-shadow 0.36s ease,
+    background-color 0.36s ease;
+}
+
+.kavithai-btn::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: inherit;
+  background: radial-gradient(circle, rgba(236, 208, 142, 0.24), transparent 72%);
+  opacity: 0.35;
+  filter: blur(10px);
+  z-index: -1;
+  transition: opacity 0.36s ease, transform 0.36s ease;
+}
+
+.kavithai-btn:hover {
+  transform: translateY(-50%) scale(1.07);
+  background: rgba(20, 24, 58, 0.78);
+  border-color: rgba(255, 240, 198, 0.92);
+  box-shadow:
+    0 14px 40px rgba(0, 0, 0, 0.48),
+    0 0 36px rgba(236, 208, 142, 0.42),
+    inset 0 1px 0 rgba(255, 248, 224, 0.36);
+}
+
+.kavithai-btn:hover::before {
+  opacity: 0.9;
+  transform: scale(1.18);
+}
+
+.kavithai-heart {
+  display: inline-block;
+  font-size: 1.05rem;
+  color: var(--rose-highlight);
+  text-shadow: 0 0 12px rgba(242, 181, 200, 0.75);
+  animation: heartFloat 2.8s ease-in-out infinite;
+}
+
+@keyframes heartFloat {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-2.5px) scale(1.12); }
+}
+
+/* Golden Sparkle Particles Spawned on Kavithai Button Hover */
+.btn-gold-particle {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff9e6 0%, #ecd08e 55%, transparent 100%);
+  box-shadow: 0 0 8px rgba(244, 217, 155, 0.9);
+  pointer-events: none;
+  z-index: 30;
+  animation: particleFloatOut 0.92s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes particleFloatOut {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.4);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(0.2);
+  }
+}
+
+/* ==========================================================================
+   3. LIVE BIRTHDAY COUNTDOWN SECTION (DIRECTLY BELOW MEGS)
+   ========================================================================== */
+
+.countdown-section {
+  position: relative;
+  z-index: 20;
+  width: min(620px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(10px, 1.4vh, 15px);
+  margin-top: -10px;
+}
+
+.countdown-heading {
+  font-family: var(--font-ui);
+  font-size: clamp(0.64rem, 1.05vw, 0.78rem);
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: rgba(244, 224, 178, 0.86);
+  text-align: center;
+}
+
+/* Birthday Celebration Banner (Dec 29 Active State) */
+.birthday-celebration {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(236, 208, 142, 0.24), rgba(242, 181, 200, 0.2));
+  border: 1px solid rgba(255, 240, 198, 0.7);
+  color: var(--champagne-light);
+  font-family: var(--font-display);
+  font-size: clamp(0.75rem, 1.4vw, 0.95rem);
+  letter-spacing: 0.16em;
+  text-align: center;
+  box-shadow: 0 0 30px rgba(236, 208, 142, 0.34);
+}
+
+.birthday-celebration[hidden] {
+  display: none;
+}
+
+.countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(84px, 124px));
+  gap: clamp(10px, 1.6vw, 18px);
+  justify-content: center;
+  width: 100%;
+}
+
+.countdown-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(11px, 1.5vh, 17px) 10px clamp(10px, 1.3vh, 15px);
+  border-radius: 18px;
+  background: linear-gradient(160deg, rgba(20, 25, 58, 0.62) 0%, rgba(10, 14, 34, 0.66) 100%);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow:
+    0 12px 34px rgba(0, 0, 0, 0.42),
+    0 0 22px rgba(236, 208, 142, 0.08),
+    inset 0 1px 0 rgba(255, 245, 214, 0.18);
+  transition: transform 0.32s ease, border-color 0.32s ease, box-shadow 0.32s ease;
+}
+
+.countdown-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(244, 217, 155, 0.64);
+  box-shadow:
+    0 16px 38px rgba(0, 0, 0, 0.48),
+    0 0 28px rgba(236, 208, 142, 0.18),
+    inset 0 1px 0 rgba(255, 245, 214, 0.28);
+}
+
+.countdown-value {
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 3.1vw, 2.35rem);
+  font-weight: 600;
+  line-height: 1.08;
+  font-variant-numeric: tabular-nums;
+  background: linear-gradient(180deg, #fffaf0 0%, #f3d796 58%, #cca054 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 14px rgba(236, 208, 142, 0.38));
+}
+
+.countdown-value.tick-pulse {
+  animation: numberTick 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes numberTick {
+  0% {
+    transform: translateY(-3px) scale(1.06);
+    filter: drop-shadow(0 0 22px rgba(255, 242, 202, 0.72));
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    filter: drop-shadow(0 0 14px rgba(236, 208, 142, 0.38));
+  }
+}
+
+.countdown-label {
+  margin-top: 5px;
+  font-family: var(--font-ui);
+  font-size: clamp(0.58rem, 0.9vw, 0.68rem);
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(226, 219, 244, 0.74);
+}
+
+.countdown-caption {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(0.92rem, 1.4vw, 1.08rem);
+  letter-spacing: 0.1em;
+  color: rgba(246, 234, 212, 0.8);
+  text-align: center;
+  text-shadow: 0 0 14px rgba(236, 208, 142, 0.24);
+}
+
+/* ==========================================================================
+   TABLET RESPONSIVE LAYOUT (769px – 1060px)
+   ========================================================================== */
+
+@media (max-width: 1060px) and (min-width: 769px) {
+  .kavithai-btn {
+    left: clamp(16px, 3vw, 44px);
+    padding: 12px 20px;
+    font-size: 0.78rem;
+  }
+
+  .character-rig {
+    height: clamp(320px, 48dvh, 460px);
+  }
+}
+
+/* ==========================================================================
+   OPTIMIZED MOBILE COMPOSITION (<= 768px)
+   - Character stays centered & uncropped
+   - Kavithai button floats in the open celestial sky to the top-left beside
+     Megs without overlapping her hair, hands, or body
+   - Countdown adapts cleanly to a balanced 2 x 2 glassmorphism grid
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  .utility-bar {
+    top: 12px;
+    right: 12px;
+  }
+
+  .sound-toggle {
+    padding: 7px 12px;
+    font-size: 0.6rem;
+    gap: 6px;
+  }
+
+  .experience-viewport {
+    padding: 50px 16px 24px;
+    gap: 10px;
+    justify-content: flex-start;
+  }
+
+  .hero-title-block {
+    padding-top: 0;
+  }
+
+  .title-prefix {
+    font-size: 0.7rem;
+    letter-spacing: 0.24em;
+    text-indent: 0.24em;
+  }
+
+  .title-name {
+    font-size: clamp(2.45rem, 11vw, 3.2rem);
+  }
+
+  .character-stage {
+    flex: 0 0 auto;
+    margin-top: 2px;
+    padding-top: 4px;
+  }
+
+  .character-rig {
+    height: min(clamp(295px, 43dvh, 375px), calc(76vw * 1054 / 896));
+    width: auto;
+    aspect-ratio: 896 / 1054;
+  }
+
+  .character-halo {
+    width: 290px;
+    height: 290px;
+  }
+
+  /* Clean non-overlapping placement in the open upper-left sky beside Megs */
+  .kavithai-btn {
+    left: 2px;
+    top: 8%;
+    transform: none;
+    padding: 9px 14px;
+    gap: 6px;
+    font-size: 0.64rem;
+    letter-spacing: 0.16em;
+  }
+
+  .kavithai-btn:hover {
+    transform: scale(1.05);
+  }
+
+  .kavithai-heart {
+    font-size: 0.88rem;
+  }
+
+  .countdown-section {
+    margin-top: -6px;
+    gap: 10px;
+  }
+
+  .countdown-heading {
+    font-size: 0.62rem;
+    letter-spacing: 0.24em;
+  }
+
+  /* Mobile 2 x 2 Countdown Grid */
+  .countdown-grid {
+    grid-template-columns: repeat(2, minmax(122px, 156px));
+    gap: 10px;
+  }
+
+  .countdown-card {
+    padding: 12px 8px 11px;
+    border-radius: 16px;
+  }
+
+  .countdown-value {
+    font-size: 1.75rem;
+  }
+
+  .countdown-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.22em;
+  }
+
+  .countdown-caption {
+    font-size: 0.88rem;
+    letter-spacing: 0.06em;
+  }
+}
+
+/* Extra-small screens (<= 370px) */
+@media (max-width: 370px) {
+  .character-rig {
+    height: 270px;
+  }
+
+  .kavithai-btn {
+    padding: 7px 11px;
+    font-size: 0.58rem;
+  }
+
+  .countdown-grid {
+    grid-template-columns: repeat(2, minmax(112px, 140px));
+  }
+}
+
+/* Accessibility: Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

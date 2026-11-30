@@ -1,0 +1,796 @@
+/* ==========================================================================
+   KAVITHAI POETRY PAGE — PREMIUM LITERARY DEDICATION FOR MEGS
+   Palette: Deep Midnight Navy, Soft Lavender, Champagne Gold, Pearl White
+   ========================================================================== */
+
+:root {
+  --bg-deep: #050816;
+  --bg-midnight: #0a0f26;
+  --bg-indigo: #111634;
+  --lavender: #c7b1fb;
+  --rose-tint: #f2b5c8;
+  --gold-bright: #fff4d2;
+  --gold-light: #f6dfa5;
+  --gold: #e5c37c;
+  --gold-deep: #b89149;
+  --pearl: #f8f5ef;
+  --verse-ink: #f6f2ea;
+  --text-muted: rgba(236, 230, 246, 0.76);
+  --manuscript-bg: rgba(9, 13, 33, 0.68);
+  --manuscript-border: rgba(229, 195, 124, 0.24);
+  --font-display: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
+  --font-editorial: 'Cormorant Garamond', Georgia, serif;
+  --font-tamil-serif: 'Noto Serif Tamil', 'Noto Sans Tamil', 'Latha', Georgia, serif;
+  --font-tamil-sans: 'Noto Sans Tamil', 'Noto Serif Tamil', sans-serif;
+  --font-ui: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-deep);
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 80% 55% at 50% 0%, rgba(56, 44, 108, 0.34) 0%, transparent 65%),
+    radial-gradient(ellipse 65% 50% at 88% 32%, rgba(132, 68, 108, 0.16) 0%, transparent 65%),
+    radial-gradient(ellipse 70% 55% at 12% 76%, rgba(48, 60, 134, 0.22) 0%, transparent 65%),
+    linear-gradient(180deg, #050816 0%, #090d24 38%, #0d102a 72%, #060919 100%);
+  color: var(--pearl);
+  font-family: var(--font-ui);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  position: relative;
+}
+
+/* Thin Champagne-Gold Reading Progress Bar */
+.reading-progress-track {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  background: rgba(229, 195, 124, 0.08);
+  z-index: 60;
+  pointer-events: none;
+}
+
+.reading-progress-bar {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, rgba(199, 177, 251, 0.75), #e5c37c 55%, #fff2c8 100%);
+  box-shadow: 0 0 12px rgba(229, 195, 124, 0.65);
+  transition: width 0.12s linear;
+}
+
+/* Smooth Page Transition Curtain */
+.page-curtain {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at center, #12173a 0%, #050816 100%);
+  z-index: 999;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body.page-entering .page-curtain,
+body.page-leaving .page-curtain {
+  opacity: 1;
+}
+
+/* Ambient Stars, Golden Dust & Floating Rose Petals Canvas */
+.ambient-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Soft Atmospheric Nebula Glows (Kept Darker Than Text) */
+.atmosphere-glow {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(105px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.glow-top {
+  width: 540px;
+  height: 340px;
+  top: -130px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: radial-gradient(circle, rgba(229, 195, 124, 0.11), rgba(168, 138, 236, 0.1), transparent 72%);
+}
+
+.glow-mid {
+  width: 460px;
+  height: 460px;
+  top: 42%;
+  right: -170px;
+  background: radial-gradient(circle, rgba(242, 181, 200, 0.1), transparent 72%);
+}
+
+.glow-bottom {
+  width: 500px;
+  height: 420px;
+  bottom: -150px;
+  left: -150px;
+  background: radial-gradient(circle, rgba(132, 108, 224, 0.12), transparent 72%);
+}
+
+/* ==========================================================================
+   TOP NAVIGATION BAR
+   ========================================================================== */
+
+.top-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px clamp(16px, 4vw, 44px);
+  pointer-events: none;
+}
+
+.back-btn,
+.sound-toggle {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: rgba(9, 12, 30, 0.72);
+  border: 1px solid rgba(229, 195, 124, 0.34);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  color: var(--gold-light);
+  text-decoration: none;
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 244, 214, 0.14);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.32s ease,
+    box-shadow 0.32s ease,
+    background-color 0.32s ease;
+}
+
+.back-btn:hover,
+.sound-toggle:hover {
+  transform: translateY(-2px);
+  border-color: rgba(246, 223, 165, 0.78);
+  background: rgba(18, 22, 52, 0.84);
+  box-shadow: 0 10px 32px rgba(229, 195, 124, 0.2), inset 0 1px 0 rgba(255, 244, 214, 0.25);
+}
+
+.back-arrow {
+  font-size: 0.95rem;
+  transition: transform 0.3s ease;
+}
+
+.back-btn:hover .back-arrow {
+  transform: translateX(-4px);
+}
+
+/* Sound Toggle Bars & Musical Note */
+.sound-note {
+  font-size: 0.85rem;
+  line-height: 1;
+  color: var(--gold);
+  transition: transform 0.3s ease, text-shadow 0.3s ease;
+}
+
+.sound-toggle.is-playing {
+  border-color: rgba(246, 223, 165, 0.62);
+  box-shadow:
+    0 8px 28px rgba(0, 0, 0, 0.4),
+    0 0 20px rgba(229, 195, 124, 0.2),
+    inset 0 1px 0 rgba(255, 248, 224, 0.24);
+}
+
+.sound-toggle.is-playing .sound-note {
+  text-shadow: 0 0 10px rgba(246, 223, 165, 0.75);
+}
+
+.sound-toggle.is-awaiting-gesture {
+  border-color: rgba(246, 223, 165, 0.56);
+  animation: musicInvitePulse 2.8s ease-in-out infinite;
+}
+
+.sound-toggle.state-switched {
+  animation: soundStatePop 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes musicInvitePulse {
+  0%, 100% {
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.4), 0 0 10px rgba(229, 195, 124, 0.14);
+  }
+  50% {
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.42), 0 0 22px rgba(229, 195, 124, 0.38);
+  }
+}
+
+@keyframes soundStatePop {
+  0% { transform: scale(0.95); }
+  55% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+.sound-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 12px;
+}
+
+.sound-bars span {
+  width: 2px;
+  height: 4px;
+  background: var(--gold);
+  border-radius: 2px;
+  transition: height 0.25s ease;
+}
+
+.sound-toggle.is-playing .sound-bars span:nth-child(1) {
+  animation: soundBar 0.9s ease-in-out infinite;
+}
+.sound-toggle.is-playing .sound-bars span:nth-child(2) {
+  animation: soundBar 0.7s ease-in-out 0.18s infinite;
+}
+.sound-toggle.is-playing .sound-bars span:nth-child(3) {
+  animation: soundBar 1.05s ease-in-out 0.32s infinite;
+}
+
+@keyframes soundBar {
+  0%, 100% { height: 4px; }
+  50% { height: 12px; }
+}
+
+/* ==========================================================================
+   MAIN LITERARY SHELL & HERO SECTION
+   ========================================================================== */
+
+.poetry-shell {
+  position: relative;
+  z-index: 5;
+  width: min(860px, 100%);
+  margin: 0 auto;
+  padding: clamp(106px, 14vh, 150px) clamp(18px, 4.5vw, 40px) 96px;
+}
+
+.poetry-hero {
+  text-align: center;
+  margin-bottom: clamp(46px, 7vh, 74px);
+}
+
+.hero-eyebrow {
+  font-family: var(--font-ui);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.34em;
+  color: rgba(242, 181, 200, 0.84);
+  margin-bottom: 22px;
+}
+
+.hero-title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(10px, 1.8vh, 16px);
+  font-family: var(--font-tamil-serif);
+  font-weight: 600;
+}
+
+.hero-title-top {
+  font-size: clamp(1.22rem, 2.8vw, 1.72rem);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--gold-light);
+  text-shadow: 0 0 22px rgba(229, 195, 124, 0.32);
+}
+
+.hero-title-main {
+  font-size: clamp(1.78rem, 4.4vw, 3.05rem);
+  font-weight: 600;
+  line-height: 1.42;
+  background: linear-gradient(
+    115deg,
+    #d4ae66 0%,
+    #fff4d2 32%,
+    #ecc87c 54%,
+    #fff8e5 76%,
+    #c99c52 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 24px rgba(229, 195, 124, 0.28));
+  animation: goldShimmer 10s linear infinite;
+}
+
+@keyframes goldShimmer {
+  0% { background-position: 0% center; }
+  100% { background-position: 220% center; }
+}
+
+.hero-subtitle {
+  margin-top: 22px;
+  font-family: var(--font-tamil-serif);
+  font-size: clamp(0.98rem, 2vw, 1.24rem);
+  font-weight: 400;
+  line-height: 1.8;
+  color: var(--text-muted);
+  letter-spacing: 0.015em;
+}
+
+/* Ornamental Gold Divider */
+.ornament-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin: 32px auto 0;
+  max-width: 300px;
+}
+
+.ornament-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(229, 195, 124, 0.55), transparent);
+}
+
+.ornament-star {
+  color: var(--gold);
+  filter: drop-shadow(0 0 8px rgba(229, 195, 124, 0.65));
+}
+
+/* ==========================================================================
+   CONTINUOUS DEDICATION MANUSCRIPT — LITERARY READING FOLIO
+   ========================================================================== */
+
+.dedication-section {
+  width: 100%;
+}
+
+.dedication-manuscript {
+  position: relative;
+  padding: clamp(40px, 6vw, 76px) clamp(22px, 5.5vw, 68px);
+  border-radius: 32px;
+  background:
+    linear-gradient(165deg, rgba(16, 20, 48, 0.72) 0%, rgba(8, 11, 28, 0.8) 52%, rgba(13, 15, 38, 0.76) 100%);
+  border: 1px solid var(--manuscript-border);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  box-shadow:
+    0 28px 80px rgba(0, 0, 0, 0.52),
+    0 0 60px rgba(168, 138, 236, 0.07),
+    inset 0 1px 0 rgba(255, 244, 214, 0.16);
+  overflow: hidden;
+}
+
+.dedication-manuscript::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 80% 35% at 50% 0%,
+    rgba(229, 195, 124, 0.08) 0%,
+    rgba(242, 181, 200, 0.03) 40%,
+    transparent 75%
+  );
+  pointer-events: none;
+}
+
+.dedication-manuscript::after {
+  content: '';
+  position: absolute;
+  inset: 12px;
+  border-radius: 22px;
+  border: 1px solid rgba(229, 195, 124, 0.09);
+  pointer-events: none;
+}
+
+/* Delicate Corner Filigrees */
+.poem-corner {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  color: rgba(229, 195, 124, 0.42);
+  pointer-events: none;
+}
+
+.poem-corner.tl { top: 20px; left: 20px; }
+.poem-corner.tr { top: 20px; right: 20px; transform: scaleX(-1); }
+.poem-corner.bl { bottom: 20px; left: 20px; transform: scaleY(-1); }
+.poem-corner.br { bottom: 20px; right: 20px; transform: scale(-1); }
+
+/* Continuous Flow of Stanzas */
+.stanzas-flow {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(32px, 5vh, 52px);
+}
+
+/* Individual Stanza Block */
+.poem-stanza {
+  width: 100%;
+  max-width: 660px;
+  text-align: center;
+  position: relative;
+}
+
+.stanza-lines {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(9px, 1.4vh, 14px);
+}
+
+.poem-line {
+  font-family: var(--font-tamil-serif);
+  font-size: clamp(1.04rem, 2.15vw, 1.32rem);
+  font-weight: 400;
+  line-height: 2.04;
+  color: var(--verse-ink);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+/* Gentle Breath Divider Between Stanzas */
+.stanza-separator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 120px;
+  opacity: 0.55;
+  user-select: none;
+}
+
+.stanza-separator-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(229, 195, 124, 0.55), transparent);
+}
+
+.stanza-separator-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 8px rgba(229, 195, 124, 0.7);
+}
+
+/* ==========================================================================
+   SPECIAL EMOTIONAL MOMENTS — CHAMPAGNE-GOLD LITERARY HIGHLIGHTS
+   ========================================================================== */
+
+/* Intimate Lead-In Whisper ("மெக்ஸ்...", "ஆனால்,", "ஏனெனில்...") */
+.stanza-leadin {
+  font-family: var(--font-tamil-serif);
+  font-size: clamp(1.04rem, 2.1vw, 1.26rem);
+  font-weight: 500;
+  line-height: 1.9;
+  color: rgba(242, 181, 200, 0.92);
+  letter-spacing: 0.03em;
+  margin-bottom: clamp(12px, 2vh, 18px);
+  text-shadow: 0 0 18px rgba(242, 181, 200, 0.28);
+}
+
+/* Standalone Golden Callout ("அப்படிப்பட்ட ஓர் அபூர்வமான உறவு நீ, மெக்ஸ்!") */
+.poem-stanza.is-highlight-single {
+  padding: clamp(22px, 3.2vw, 30px) clamp(18px, 3.4vw, 34px);
+  border-radius: 20px;
+  background: linear-gradient(
+    135deg,
+    rgba(229, 195, 124, 0.1) 0%,
+    rgba(199, 177, 251, 0.06) 50%,
+    rgba(242, 181, 200, 0.08) 100%
+  );
+  border: 1px solid rgba(229, 195, 124, 0.34);
+  box-shadow:
+    0 12px 36px rgba(0, 0, 0, 0.3),
+    0 0 32px rgba(229, 195, 124, 0.09),
+    inset 0 1px 0 rgba(255, 244, 214, 0.16);
+}
+
+.poem-stanza.is-highlight-single .poem-line {
+  font-size: clamp(1.14rem, 2.4vw, 1.46rem);
+  font-weight: 600;
+  color: var(--gold-bright);
+  text-shadow:
+    0 0 22px rgba(229, 195, 124, 0.38),
+    0 2px 10px rgba(0, 0, 0, 0.45);
+}
+
+/* Highlighted Emotional Dedication Panels */
+.poem-stanza.is-dedication {
+  padding: clamp(26px, 3.8vw, 38px) clamp(18px, 3.6vw, 38px);
+  border-radius: 22px;
+  background: linear-gradient(
+    160deg,
+    rgba(229, 195, 124, 0.09) 0%,
+    rgba(18, 22, 54, 0.52) 60%,
+    rgba(242, 181, 200, 0.07) 100%
+  );
+  border: 1px solid rgba(229, 195, 124, 0.32);
+  box-shadow:
+    0 16px 44px rgba(0, 0, 0, 0.34),
+    0 0 38px rgba(229, 195, 124, 0.08),
+    inset 0 1px 0 rgba(255, 244, 214, 0.18);
+}
+
+.poem-line.is-gold {
+  font-size: clamp(1.1rem, 2.3vw, 1.4rem);
+  font-weight: 500;
+  color: var(--gold-light);
+  text-shadow:
+    0 0 20px rgba(229, 195, 124, 0.34),
+    0 2px 12px rgba(0, 0, 0, 0.48);
+}
+
+/* Grand Final Dedication Block */
+.poem-stanza.is-finale {
+  margin-top: 6px;
+  padding: clamp(32px, 4.5vw, 48px) clamp(20px, 4vw, 44px);
+  border-radius: 26px;
+  background:
+    radial-gradient(ellipse 90% 70% at 50% 0%, rgba(229, 195, 124, 0.14) 0%, transparent 65%),
+    linear-gradient(165deg, rgba(26, 28, 66, 0.72) 0%, rgba(12, 14, 36, 0.84) 100%);
+  border: 1px solid rgba(246, 223, 165, 0.46);
+  box-shadow:
+    0 22px 58px rgba(0, 0, 0, 0.44),
+    0 0 48px rgba(229, 195, 124, 0.14),
+    inset 0 1px 0 rgba(255, 248, 224, 0.24);
+}
+
+.poem-line.is-signature {
+  margin-top: 10px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(229, 195, 124, 0.26);
+  font-size: clamp(1.18rem, 2.6vw, 1.56rem);
+  font-weight: 600;
+  line-height: 1.95;
+  color: var(--gold-bright);
+  text-shadow:
+    0 0 26px rgba(229, 195, 124, 0.5),
+    0 0 48px rgba(242, 181, 200, 0.24),
+    0 2px 12px rgba(0, 0, 0, 0.5);
+}
+
+/* ==========================================================================
+   RIGHT-SIDE READING PROGRESS DOTS (DESKTOP)
+   ========================================================================== */
+
+.poem-dots {
+  position: fixed;
+  right: clamp(14px, 2.4vw, 30px);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 25;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 11px;
+}
+
+.poem-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1px solid rgba(229, 195, 124, 0.48);
+  background: rgba(12, 16, 38, 0.65);
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.poem-dot.is-milestone {
+  width: 9px;
+  height: 9px;
+  border-color: rgba(242, 181, 200, 0.72);
+}
+
+.poem-dot.is-active,
+.poem-dot:hover {
+  background: var(--gold);
+  border-color: var(--gold-bright);
+  transform: scale(1.4);
+  box-shadow: 0 0 12px rgba(229, 195, 124, 0.85);
+}
+
+/* ==========================================================================
+   FOOTER & RETURN TO HOME
+   ========================================================================== */
+
+.poetry-footer {
+  margin-top: clamp(56px, 8vh, 88px);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+}
+
+.footer-heart {
+  color: var(--rose-tint);
+  font-size: 1.05rem;
+  text-shadow: 0 0 12px rgba(242, 181, 200, 0.65);
+}
+
+.footer-note {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--text-muted);
+}
+
+.footer-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 28px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(229, 195, 124, 0.16), rgba(184, 156, 247, 0.12));
+  border: 1px solid rgba(229, 195, 124, 0.45);
+  color: var(--gold-light);
+  text-decoration: none;
+  font-family: var(--font-ui);
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  box-shadow: 0 10px 34px rgba(0, 0, 0, 0.35), 0 0 24px rgba(229, 195, 124, 0.12);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.32s ease,
+    box-shadow 0.32s ease;
+}
+
+.footer-back-btn:hover {
+  transform: translateY(-2px) scale(1.02);
+  border-color: rgba(246, 223, 165, 0.88);
+  box-shadow: 0 14px 40px rgba(229, 195, 124, 0.24);
+}
+
+/* ==========================================================================
+   MOBILE READING EXPERIENCE (<= 768px)
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  .top-nav {
+    padding: 14px 14px;
+  }
+
+  .back-btn,
+  .sound-toggle {
+    padding: 8px 14px;
+    font-size: 0.64rem;
+    letter-spacing: 0.14em;
+    gap: 7px;
+  }
+
+  .poetry-shell {
+    padding: 88px 14px 72px;
+  }
+
+  .poetry-hero {
+    margin-bottom: 34px;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.62rem;
+    letter-spacing: 0.24em;
+    margin-bottom: 16px;
+  }
+
+  .hero-title-top {
+    font-size: 1.15rem;
+  }
+
+  .hero-title-main {
+    font-size: clamp(1.48rem, 6.4vw, 1.95rem);
+    line-height: 1.48;
+  }
+
+  .hero-subtitle {
+    font-size: 0.96rem;
+    margin-top: 16px;
+  }
+
+  .dedication-manuscript {
+    border-radius: 22px;
+    padding: 32px 18px 36px;
+  }
+
+  .dedication-manuscript::after {
+    inset: 8px;
+    border-radius: 16px;
+  }
+
+  .poem-corner {
+    width: 20px;
+    height: 20px;
+  }
+  .poem-corner.tl { top: 14px; left: 14px; }
+  .poem-corner.tr { top: 14px; right: 14px; }
+  .poem-corner.bl { bottom: 14px; left: 14px; }
+  .poem-corner.br { bottom: 14px; right: 14px; }
+
+  .stanzas-flow {
+    gap: 28px;
+  }
+
+  .stanza-lines {
+    gap: 9px;
+  }
+
+  .poem-line {
+    font-size: 0.99rem;
+    line-height: 1.96;
+  }
+
+  .poem-stanza.is-highlight-single {
+    padding: 20px 15px;
+    border-radius: 16px;
+  }
+
+  .poem-stanza.is-highlight-single .poem-line {
+    font-size: 1.07rem;
+  }
+
+  .poem-stanza.is-dedication,
+  .poem-stanza.is-finale {
+    padding: 24px 15px;
+    border-radius: 18px;
+  }
+
+  .poem-line.is-gold {
+    font-size: 1.03rem;
+  }
+
+  .poem-line.is-signature {
+    font-size: 1.1rem;
+    line-height: 1.9;
+  }
+
+  .poem-dots {
+    display: none;
+  }
+}
+
+/* Reduced Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
